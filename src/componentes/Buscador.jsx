@@ -35,7 +35,7 @@ function Buscador({
         />
 
         <button
-          onClick={buscarProducto}
+          onClick={() => buscarProducto(codigo)}
           style={{
             marginLeft: "10px",
             padding: "10px 20px",

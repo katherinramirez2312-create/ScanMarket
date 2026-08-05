@@ -1,29 +1,38 @@
 import { useState } from "react";
 import axios from "axios";
 import { FaBarcode, FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 function Login({ onLogin }) {
   const [usuario, setUsuario] = useState("");
   const [password, setPassword] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [mostrarPassword, setMostrarPassword] = useState(false);
+  const navigate = useNavigate();
 
   const iniciarSesion = async () => {
-    try {
-      const respuesta = await axios.post("http://localhost:3001/login", {
-        usuario,
-        password,
-      });
+  try {
+    const respuesta = await axios.post("http://localhost:3001/login", {
+      usuario,
+      password,
+    });
 
-      setMensaje(respuesta.data.mensaje);
-      onLogin();
-    } catch (error) {
-      setMensaje(
-        error.response?.data?.mensaje ||
-          "Error al conectar con el servidor"
-      );
-    }
-  };
+    setMensaje(respuesta.data.mensaje);
+
+    navigate("/productos");
+
+  } catch (error) {
+
+    setMensaje(
+      error.response?.data?.mensaje ||
+      "Error al conectar con el servidor"
+    );
+
+  }
+};
+
+
+
 
   return (
     <div

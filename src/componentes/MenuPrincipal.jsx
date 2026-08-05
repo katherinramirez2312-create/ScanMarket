@@ -1,4 +1,4 @@
-import logo from "../Imagenes/logo-scanmarket.png";
+import logo from "../imagenes/logo-scanmarket.png";
 import { FaUserCircle } from "react-icons/fa";
 
 function MenuPrincipal({ usuario, cerrarSesion }) {

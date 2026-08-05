@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import "./../estilos/Login.css";
 
-import logo from "../Imagenes/logo-scanmarket.png";
+import logo from "../imagenes/logo-scanmarket.png";
 
 import {
   FaUser,
