@@ -14,11 +14,8 @@ const {
 
 // Rutas CRUD
 router.get("/productos", obtenerProductos);
-
 router.post("/productos", crearProducto);
-
 router.put("/productos/:id", actualizarProducto);
-
 router.delete("/productos/:id", eliminarProducto);
 
 // Exporta el router
