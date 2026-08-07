@@ -1,8 +1,24 @@
-// Importa Express
 const express = require("express");
-
-// Crea el router
 const router = express.Router();
+
+const multer = require("multer");
+const path = require("path");
+
+// Configuración de Multer
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+
+  filename: (req, file, cb) => {
+    const nombre =
+      Date.now() + path.extname(file.originalname);
+
+    cb(null, nombre);
+  },
+});
+
+const upload = multer({ storage });
 
 // Importa el controlador
 const {
@@ -12,11 +28,21 @@ const {
   eliminarProducto,
 } = require("../controllers/productosController");
 
-// Rutas CRUD
+// CRUD
 router.get("/productos", obtenerProductos);
-router.post("/productos", crearProducto);
-router.put("/productos/:id", actualizarProducto);
+
+router.post(
+  "/productos",
+  upload.single("imagen"),
+  crearProducto
+);
+
+router.put(
+  "/productos/:id",
+  upload.single("imagen"),
+  actualizarProducto
+);
+
 router.delete("/productos/:id", eliminarProducto);
 
-// Exporta el router
 module.exports = router;

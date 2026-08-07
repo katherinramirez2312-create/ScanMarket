@@ -30,19 +30,15 @@ function ProductosContenido() {
     try {
       const respuesta = await axios.get("http://localhost:3001/productos");
 
-      const productosConImagen = respuesta.data.map((producto) => ({
-        ...producto,
-        imagen:
-          producto.codigo === "12345"
-            ? leche
-            : producto.codigo === "00000"
-            ? yogurt
-            : producto.codigo === "11111"
-            ? arroz
-            : producto.codigo === "22222"
-            ? aceite
-            : null,
-      }));
+    const productosConImagen = respuesta.data.map((producto) => ({
+  ...producto,
+  imagen: producto.imagen
+    ? `http://localhost:3001/uploads/${producto.imagen}`
+    : null,
+}));
+console.log(productosConImagen);
+
+
 
       setProductos(productosConImagen);
     } catch (error) {

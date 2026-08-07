@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 const PORT = 3001;
@@ -13,6 +14,9 @@ app.use(cors({
 
 // JSON
 app.use(express.json());
+
+// Carpeta pública para imágenes
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Logger
 app.use((req, res, next) => {

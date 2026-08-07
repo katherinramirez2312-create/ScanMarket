@@ -1,7 +1,9 @@
 import logo from "../imagenes/logo-scanmarket.png";
 import { FaUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 function MenuPrincipal({ usuario, cerrarSesion }) {
+  const navigate = useNavigate();
   return (
     <header
       style={{
@@ -104,7 +106,20 @@ function MenuPrincipal({ usuario, cerrarSesion }) {
             🟢 Sesión activa
           </span>
         </div>
-
+<button
+  onClick={() => navigate("/gestion-productos")}
+  style={{
+    backgroundColor: "#2563EB",
+    color: "white",
+    border: "none",
+    padding: "10px 18px",
+    borderRadius: "10px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  }}
+>
+  📦 Gestión de Productos
+</button>
         <button
           onClick={cerrarSesion}
           style={{

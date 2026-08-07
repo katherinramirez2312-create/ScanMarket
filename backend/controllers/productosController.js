@@ -1,6 +1,6 @@
 const conexion = require("../config/db");
 
-// Obtener todos los productos
+// Obtener productos
 const obtenerProductos = (req, res) => {
 
   const sql = "SELECT * FROM productos";
@@ -9,11 +9,11 @@ const obtenerProductos = (req, res) => {
 
     if (error) {
       return res.status(500).json({
-        mensaje: "Error al obtener los productos",
+        mensaje: "Error al obtener productos",
       });
     }
 
-    res.status(200).json(resultados);
+    res.json(resultados);
 
   });
 
@@ -24,15 +24,22 @@ const crearProducto = (req, res) => {
 
   const { codigo, nombre, precio, disponibilidad } = req.body;
 
-  const sql =
-    "INSERT INTO productos (codigo, nombre, precio, disponibilidad) VALUES (?, ?, ?, ?)";
+  const imagen = req.file ? req.file.filename : null;
+
+  const sql = `
+    INSERT INTO productos
+    (codigo, nombre, precio, disponibilidad, imagen)
+    VALUES (?, ?, ?, ?, ?)
+  `;
 
   conexion.query(
     sql,
-    [codigo, nombre, precio, disponibilidad],
+    [codigo, nombre, precio, disponibilidad, imagen],
     (error, resultado) => {
 
       if (error) {
+        console.log(error);
+
         return res.status(500).json({
           mensaje: "Error al crear el producto",
         });
@@ -40,7 +47,6 @@ const crearProducto = (req, res) => {
 
       res.status(201).json({
         mensaje: "Producto creado correctamente",
-        id: resultado.insertId,
       });
 
     }
@@ -55,49 +61,109 @@ const actualizarProducto = (req, res) => {
 
   const { codigo, nombre, precio, disponibilidad } = req.body;
 
+  if (req.file) {
+
+    const imagen = req.file.filename;
+
+    const sql = `
+      UPDATE productos
+      SET codigo=?,
+          nombre=?,
+          precio=?,
+          disponibilidad=?,
+          imagen=?
+      WHERE id=?
+    `;
+
+    conexion.query(
+      sql,
+      [
+        codigo,
+        nombre,
+        precio,
+        disponibilidad,
+        imagen,
+        id,
+      ],
+      (error) => {
+
+        if (error) {
+          return res.status(500).json({
+            mensaje: "Error al actualizar",
+          });
+        }
+
+        res.json({
+          mensaje: "Producto actualizado",
+        });
+
+      }
+    );
+
+  } else {
+
+    const sql = `
+      UPDATE productos
+      SET codigo=?,
+          nombre=?,
+          precio=?,
+          disponibilidad=?
+      WHERE id=?
+    `;
+
+    conexion.query(
+      sql,
+      [
+        codigo,
+        nombre,
+        precio,
+        disponibilidad,
+        id,
+      ],
+      (error) => {
+
+        if (error) {
+          return res.status(500).json({
+            mensaje: "Error al actualizar",
+          });
+        }
+
+        res.json({
+          mensaje: "Producto actualizado",
+        });
+
+      }
+    );
+
+  }
+
+};
+
+// Eliminar
+const eliminarProducto = (req, res) => {
+
   const sql =
-    "UPDATE productos SET codigo=?, nombre=?, precio=?, disponibilidad=? WHERE id=?";
+    "DELETE FROM productos WHERE id=?";
 
   conexion.query(
     sql,
-    [codigo, nombre, precio, disponibilidad, id],
+    [req.params.id],
     (error) => {
 
       if (error) {
+
         return res.status(500).json({
-          mensaje: "Error al actualizar el producto",
+          mensaje: "Error al eliminar",
         });
+
       }
 
       res.json({
-        mensaje: "Producto actualizado correctamente",
+        mensaje: "Producto eliminado",
       });
 
     }
   );
-
-};
-
-// Eliminar producto
-const eliminarProducto = (req, res) => {
-
-  const id = req.params.id;
-
-  const sql = "DELETE FROM productos WHERE id=?";
-
-  conexion.query(sql, [id], (error) => {
-
-    if (error) {
-      return res.status(500).json({
-        mensaje: "Error al eliminar el producto",
-      });
-    }
-
-    res.json({
-      mensaje: "Producto eliminado correctamente",
-    });
-
-  });
 
 };
 
@@ -107,4 +173,5 @@ module.exports = {
   actualizarProducto,
   eliminarProducto,
 };
+
 
